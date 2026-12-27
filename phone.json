@@ -1,10 +1,12 @@
 {
-  "code": 1,
-  "name": "1.0",
+  "code": 2,
+  "name": "1.1",
   "notes": [
-    "가족과 이어지는 휴대폰 앱이에요. 일정, 있는 곳, 사진이 거실 태블릿과 함께 바뀌어요"
+    "미션을 주고 해냈는지 표시해요. 성공과 실패가 몇 번인지도 셉니다",
+    "비, 눈, 미세먼지, 추위에 맞춰 챙길 것을 홈에서 알려줘요",
+    "앨범을 이름만으로 만들고, 찍힌 사람으로 찾거나 다른 앨범으로 옮겨요"
   ],
-  "apkUrl": "https://github.com/jkryankim-dev/home-dashboard-app/releases/download/phone-v1/urijip.apk",
-  "sha256": "41414077a595f437742c46f82e0af3c784ecf81c5c13ea8867ea4e6273c33a56",
-  "size": 6434084
+  "apkUrl": "https://github.com/jkryankim-dev/home-dashboard-app/releases/download/phone-v2/urijip.apk",
+  "sha256": "be56d1c9b077174b364c7dff94cfac8e7100cf2b6281d0f73bdf06acff3865a2",
+  "size": 6651464
 }
