@@ -1,13 +1,13 @@
 {
-  "code": 5,
-  "name": "1.4",
+  "code": 6,
+  "name": "1.5",
   "notes": [
-    "가족 휴대폰을 연결할 수 있어요. 설정의 '가족 휴대폰'에서 QR을 비추면 돼요",
-    "볼 사람을 고르는 가족 앨범이 생겼어요",
-    "학원마다 이름을 붙이고, 오늘 일정에 출퇴근과 등하교가 보여요",
-    "태어났어요를 누를 때 태어난 뒤에 적은 기록은 남길 수 있어요"
+    "미션을 주고 해냈는지 표시해요. 성공과 실패가 몇 번인지도 셉니다",
+    "비, 눈, 미세먼지, 추위에 맞춰 챙길 것을 홈에서 알려줘요",
+    "한동안 만지지 않으면 가족 앨범 사진을 액자처럼 보여요",
+    "앨범을 이름만으로 만들고, 찍힌 사람으로 찾거나 다른 앨범으로 옮겨요"
   ],
-  "apkUrl": "https://github.com/jkryankim-dev/home-dashboard-app/releases/download/v5/home.apk",
-  "sha256": "60f2edf67634f555dcf48884457ddfa8a13aede85a422ee2a14beb4993d43aa3",
-  "size": 7719207
+  "apkUrl": "https://github.com/jkryankim-dev/home-dashboard-app/releases/download/v6/home.apk",
+  "sha256": "f1f3c33627b5d1478aee813141cb3a14070b7003548d892e39be5c1523e0b19a",
+  "size": 7943307
 }
