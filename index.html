@@ -6,20 +6,68 @@
 <meta name="robots" content="noindex">
 <title>우리집 휴대폰 설치</title>
 <style>
-  :root { color-scheme: light dark; --bg: #d8ebc9; --card: #fffdf8; --ink: #23222a; --sub: #5d5a55 }
-  @media (prefers-color-scheme: dark) { :root { --bg: #171b15; --card: #23261f; --ink: #f3efe6; --sub: #b9b4a8 } }
+  :root { color-scheme: light dark; --bg: #d8ebc9; --card: #fffdf8; --ink: #23222a; --sub: #5d5a55; --line: #e6dfd0 }
+  @media (prefers-color-scheme: dark) { :root { --bg: #171b15; --card: #23261f; --ink: #f3efe6; --sub: #b9b4a8; --line: #3d4137 } }
   * { box-sizing: border-box }
   body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif }
   main { width: 100%; max-width: 26rem; padding: 2rem 1.5rem; border-radius: 1.75rem; background: var(--card); text-align: center }
   h1 { margin: 0 0 .75rem; font-size: 1.625rem; line-height: 1.3; word-break: keep-all }
   p { margin: 0 0 .5rem; color: var(--sub); word-break: keep-all }
+  ol { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; text-align: left }
+  li { padding: 1rem; border: 2px solid var(--line); border-radius: 1.25rem }
+  h2 { margin: 0 0 .25rem; font-size: 1.1875rem; line-height: 1.4 }
+  a.go, button.go { display: grid; place-items: center; width: 100%; min-height: 3.5rem; margin-top: .75rem; padding: .5rem 1rem; border: 0; border-radius: 99px; background: #ffcf4a; color: #23222a; font: inherit; font-size: 1.1875rem; font-weight: 700; text-decoration: none; cursor: pointer }
+  .off { opacity: .45; pointer-events: none }
+  .small { margin-top: .75rem; font-size: 1rem }
+  [hidden] { display: none !important }
 </style>
 </head>
 <body>
 <main>
-  <h1>휴대폰 버전을 준비하고 있어요</h1>
-  <p>다 만들어지면 이 화면에서 바로 설치할 수 있어요.</p>
-  <p>지금은 거실 태블릿에서만 쓸 수 있어요.</p>
+  <h1 id="title">휴대폰 버전을 준비하고 있어요</h1>
+  <p id="lead">다 만들어지면 이 화면에서 바로 설치할 수 있어요.</p>
+  <ol id="steps" hidden>
+    <li>
+      <h2>1. 설치하기</h2>
+      <p>받은 파일을 열어 설치하세요. "출처를 알 수 없는 앱"을 묻는 창이 나오면 허용해 주세요.</p>
+      <a class="go" id="get" href="#">앱 받기</a>
+    </li>
+    <li id="link">
+      <h2>2. 가족과 연결하기</h2>
+      <p>설치가 끝나면 이 화면으로 돌아와 누르세요.</p>
+      <button class="go" id="join" type="button">연결하기</button>
+      <p class="small">눌러도 앱이 열리지 않으면 태블릿의 QR을 카메라로 다시 찍어 주세요.</p>
+    </li>
+    <li id="nolink" hidden>
+      <h2>2. 가족과 연결하기</h2>
+      <p>거실 태블릿의 설정에서 "휴대폰 연결"을 누르고, 나온 QR을 이 휴대폰 카메라로 찍어 주세요.</p>
+    </li>
+  </ol>
 </main>
+<script>
+  // 연결 표는 주소의 # 뒤로 온다. 서버로 가지 않고, 방문 기록에 남지 않게 바로 지운다. 설치하고 돌아와도 쓸 수 있게 이 탭에만 둔다
+  const KEY = 'ticket'
+  const found = /^#([jr])=(1\.[\w-]{22}\.[\w-]{43})$/.exec(location.hash)
+  if (found) {
+    sessionStorage.setItem(KEY, JSON.stringify(found.slice(1)))
+    history.replaceState(null, '', location.pathname)
+  }
+  const [kind, ticket] = JSON.parse(sessionStorage.getItem(KEY) ?? '["j", null]')
+  // 비상 열쇠(r)는 새 태블릿에서 쓴다
+  const app = kind === 'r' ? { id: 'kr.family.homedashboard', feed: 'version.json', title: '새 태블릿에 되살리기' } : { id: 'kr.urijip.app', feed: 'phone.json', title: '우리집 휴대폰 앱' }
+  const at = (id) => document.getElementById(id)
+  at('join').addEventListener('click', () => {
+    location.href = `intent://join?j=${ticket}#Intent;scheme=urijip;package=${app.id};end`
+  })
+  fetch(app.feed, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((feed) => {
+    if (!feed || !String(feed.apkUrl).startsWith('https://github.com/')) return
+    at('title').textContent = app.title
+    at('lead').textContent = ticket ? '두 가지만 하면 돼요.' : '갤럭시 휴대폰에서 쓸 수 있어요.'
+    at('get').href = feed.apkUrl
+    at('link').hidden = ticket === null
+    at('nolink').hidden = ticket !== null
+    at('steps').hidden = false
+  }).catch(() => {})
+</script>
 </body>
 </html>
