@@ -1,0 +1,11 @@
+{
+  "code": 2,
+  "name": "1.1",
+  "notes": [
+    "태블릿에서 바로 업데이트할 수 있어요",
+    "설정에 휴대폰 설치용 QR이 생겼어요"
+  ],
+  "apkUrl": "https://github.com/jkryankim-dev/home-dashboard-app/releases/download/v2/home.apk",
+  "sha256": "4c05a580b670486b1259fa0970d6b687f4adf1416572cb02269948c863e28710",
+  "size": 7673287
+}
