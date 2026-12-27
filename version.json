@@ -1,11 +1,13 @@
 {
-  "code": 4,
-  "name": "1.3",
+  "code": 5,
+  "name": "1.4",
   "notes": [
-    "버튼이 더 잘 눌려요. 손가락이 조금 미끄러져도 괜찮아요",
-    "누르면 바로 눌린 표시가 나요"
+    "가족 휴대폰을 연결할 수 있어요. 설정의 '가족 휴대폰'에서 QR을 비추면 돼요",
+    "볼 사람을 고르는 가족 앨범이 생겼어요",
+    "학원마다 이름을 붙이고, 오늘 일정에 출퇴근과 등하교가 보여요",
+    "태어났어요를 누를 때 태어난 뒤에 적은 기록은 남길 수 있어요"
   ],
-  "apkUrl": "https://github.com/jkryankim-dev/home-dashboard-app/releases/download/v4/home.apk",
-  "sha256": "c187db9750f3e9f73ba5a09e4c282e498f818cb5bd17bf7ffe8ce769bc1e31f2",
-  "size": 7674303
+  "apkUrl": "https://github.com/jkryankim-dev/home-dashboard-app/releases/download/v5/home.apk",
+  "sha256": "60f2edf67634f555dcf48884457ddfa8a13aede85a422ee2a14beb4993d43aa3",
+  "size": 7719207
 }
